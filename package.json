@@ -1,0 +1,252 @@
+{
+  "name": "gifasa",
+  "productName": "Gifasa",
+  "version": "1.0.0",
+  "description": "Gifasa is a cross-platform desktop application to convert videos to high-quality GIFs",
+  "scripts": {
+    "dev": "electron-vite dev",
+    "build": "electron-vite build",
+    "preview": "electron-vite preview",
+    "package": "electron-vite build && electron-builder build --publish never",
+    "package-all": "electron-vite build && electron-builder build -mwl",
+    "package-linux": "electron-vite build && electron-builder build --linux",
+    "package-win": "electron-vite build && electron-builder build --win --x64",
+    "type-check": "tsc --noEmit",
+    "lint": "cross-env NODE_ENV=development eslint --cache --format=pretty .",
+    "lint-fix": "yarn --silent lint --fix; exit 0",
+    "lint-styles": "stylelint --ignore-path .eslintignore '**/*.{css,scss}'",
+    "lint-styles-fix": "yarn --silent lint-styles --fix; exit 0",
+    "postlint-fix": "prettier --ignore-path .eslintignore --single-quote --write '**/*.{*{js,jsx,json},babelrc,eslintrc,prettierrc,stylelintrc}'",
+    "postlint-styles-fix": "prettier --ignore-path .eslintignore --single-quote --write '**/*.{css,scss}'",
+    "test": "cross-env NODE_ENV=test jest",
+    "test-all": "yarn lint && yarn build && yarn test",
+    "test-watch": "yarn test --watch"
+  },
+  "lint-staged": {
+    "*.{js,jsx}": [
+      "cross-env NODE_ENV=development eslint --cache --format=pretty",
+      "prettier --ignore-path .eslintignore --single-quote --write",
+      "git add"
+    ],
+    "{*.json,.{babelrc,eslintrc,prettierrc,stylelintrc}}": [
+      "prettier --ignore-path .eslintignore --parser json --write",
+      "git add"
+    ],
+    "*.{css,scss}": [
+      "stylelint --ignore-path .eslintignore --fix",
+      "prettier --ignore-path .eslintignore --single-quote --write",
+      "git add"
+    ],
+    "*.{yml,md}": [
+      "prettier --ignore-path .eslintignore --single-quote --write",
+      "git add"
+    ]
+  },
+  "main": "./out/main/index.js",
+  "build": {
+    "productName": "Vif",
+    "appId": "io.conouch.gifasa",
+    "files": [
+      "out/**/*",
+      "package.json"
+    ],
+    "dmg": {
+      "contents": [
+        {
+          "x": 130,
+          "y": 220
+        },
+        {
+          "x": 410,
+          "y": 220,
+          "type": "link",
+          "path": "/Applications"
+        }
+      ]
+    },
+    "win": {
+      "target": [
+        "nsis",
+        "msi"
+      ]
+    },
+    "linux": {
+      "target": [
+        "deb",
+        "rpm",
+        "snap",
+        "AppImage"
+      ],
+      "category": "Development"
+    },
+    "directories": {
+      "buildResources": "resources",
+      "output": "release"
+    },
+    "publish": {
+      "provider": "github",
+      "owner": "luban-ws",
+      "repo": "gifasa",
+      "private": false
+    }
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/luban-ws/gifasa.git"
+  },
+  "author": {
+    "name": "Albert Li",
+    "email": "albert_lee@hotmail.com",
+    "url": "https://github.com/systembugtj"
+  },
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/luban-ws/gifasa/issues"
+  },
+  "keywords": [
+    "gifasa",
+    "video-to-gif",
+    "gif",
+    "gif-animation",
+    "converter",
+    "video-converter",
+    "convert-videos",
+    "react",
+    "electron-app"
+  ],
+  "homepage": "https://github.com/luban-ws/gifasa#readme",
+  "jest": {
+    "preset": "ts-jest",
+    "testEnvironment": "jsdom",
+    "testURL": "http://localhost/",
+    "moduleNameMapper": {
+      "\\.(jpg|jpeg|png|gif|eot|otf|webp|svg|ttf|woff|woff2|mp4|webm|wav|mp3|m4a|aac|oga)$": "<rootDir>/internals/mocks/fileMock.js",
+      "\\.(css|less|sass|scss)$": "identity-obj-proxy"
+    },
+    "moduleFileExtensions": [
+      "ts",
+      "tsx",
+      "js",
+      "jsx",
+      "json"
+    ],
+    "transform": {
+      "^.+\\.(ts|tsx)$": [
+        "ts-jest",
+        {
+          "tsconfig": {
+            "jsx": "react-jsx",
+            "esModuleInterop": true,
+            "allowSyntheticDefaultImports": true
+          }
+        }
+      ]
+    },
+    "testMatch": [
+      "**/__tests__/**/*.(ts|tsx)",
+      "**/*.(test|spec).(ts|tsx)"
+    ],
+    "setupFiles": [
+      "./internals/scripts/CheckBuiltsExist.js"
+    ]
+  },
+  "devDependencies": {
+    "@types/jest": "^29.5.0",
+    "@types/node": "^25.0.3",
+    "@types/react": "^18.3.5",
+    "@types/react-dom": "^18.3.0",
+    "@types/react-redux": "^7.1.34",
+    "@types/react-router-dom": "^5.3.3",
+    "@vitejs/plugin-react": "^5.1.2",
+    "chalk": "^2.4.1",
+    "concurrently": "^4.1.0",
+    "cross-env": "^5.2.0",
+    "cross-spawn": "^6.0.5",
+    "css-loader": "^1.0.1",
+    "detect-port": "^1.3.0",
+    "electron": "^28.3.3",
+    "electron-builder": "^20.44.4",
+    "electron-devtools-installer": "^3.2.1",
+    "electron-vite": "^5.0.0",
+    "enzyme": "^3.7.0",
+    "enzyme-adapter-react-16": "^1.7.0",
+    "enzyme-to-json": "^3.3.4",
+    "eslint": "^8.57.0",
+    "eslint-config-airbnb": "^19.0.4",
+    "eslint-config-prettier": "^9.1.0",
+    "eslint-formatter-pretty": "^2.0.0",
+    "eslint-import-resolver-webpack": "^0.10.1",
+    "eslint-plugin-compat": "^2.6.3",
+    "eslint-plugin-import": "^2.29.1",
+    "eslint-plugin-jest": "^27.9.0",
+    "eslint-plugin-jsx-a11y": "^6.10.2",
+    "eslint-plugin-promise": "^4.0.1",
+    "eslint-plugin-react": "^7.33.2",
+    "eslint-plugin-testcafe": "^0.2.1",
+    "fbjs-scripts": "^1.0.1",
+    "file-loader": "^2.0.0",
+    "husky": "^6.0.0",
+    "identity-obj-proxy": "^3.0.0",
+    "jest": "^27.5.1",
+    "lint-staged": "^8.1.0",
+    "mini-css-extract-plugin": "^0.4.4",
+    "optimize-css-assets-webpack-plugin": "^5.0.1",
+    "prettier": "^2.8.8",
+    "react-test-renderer": "^18.3.1",
+    "redux-logger": "^3.0.6",
+    "rimraf": "^2.6.2",
+    "sass": "^1.97.1",
+    "sass-loader": "^7.1.0",
+    "sinon": "^7.1.1",
+    "style-loader": "^0.23.1",
+    "postcss-scss": "^4.0.9",
+    "stylelint": "^16.9.0",
+    "stylelint-config-prettier": "^9.0.5",
+    "stylelint-config-standard": "^36.0.0",
+    "terser-webpack-plugin": "^1.1.0",
+    "testcafe": "^0.23.2",
+    "testcafe-browser-provider-electron": "^0.0.6",
+    "testcafe-live": "^0.1.4",
+    "testcafe-react-selectors": "^3.0.0",
+    "ts-jest": "^29.1.0",
+    "typescript": "^5.9.3",
+    "url-loader": "^1.1.2",
+    "vite": "^7.3.0",
+    "webpack": "^4.47.0",
+    "webpack-bundle-analyzer": "^3.0.3",
+    "webpack-cli": "^3.3.12",
+    "webpack-dev-server": "^3.11.3",
+    "webpack-merge": "^4.1.4",
+    "yarn": "^1.12.3"
+  },
+  "dependencies": {
+    "@fortawesome/fontawesome-free": "^5.5.0",
+    "base64image-to-file": "^1.2.0",
+    "core-js": "^3.35.0",
+    "devtron": "^1.4.0",
+    "electron-debug": "^3.2.0",
+    "electron-is": "^3.0.0",
+    "electron-log": "^2.2.17",
+    "electron-updater": "^4.6.5",
+    "get-video-dimensions": "^1.0.0",
+    "get-video-duration": "^1.0.3",
+    "gifshot": "^0.4.5",
+    "history": "^4.7.2",
+    "is-video": "^1.0.1",
+    "react": "^18.3.1",
+    "react-circular-progressbar": "^2.1.0",
+    "react-dom": "^18.3.1",
+    "react-dropzone": "^14.2.3",
+    "react-redux": "^9.1.2",
+    "react-router": "^6.26.0",
+    "react-router-dom": "^6.26.0",
+    "redux": "^4.0.1",
+    "redux-thunk": "^2.3.0",
+    "source-map-support": "^0.5.21"
+  },
+  "packageManager": "yarn@1.22.10",
+  "volta": {
+    "node": "20.19.0",
+    "yarn": "1.22.10"
+  }
+}
