@@ -1,0 +1,38 @@
+productName: Gifasa
+appId: io.conouch.gifasa
+files:
+  - out/**/*
+  - package.json
+
+dmg:
+  contents:
+    - x: 130
+      y: 220
+    - x: 410
+      y: 220
+      type: link
+      path: /Applications
+
+win:
+  target:
+    - nsis
+    - msi
+
+linux:
+  target:
+    - deb
+    - rpm
+    - snap
+    - AppImage
+  category: Development
+
+directories:
+  buildResources: resources
+  output: release
+
+publish:
+  provider: github
+  owner: luban-ws
+  repo: gifasa
+  private: false
+

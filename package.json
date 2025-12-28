@@ -8,88 +8,22 @@
     "build": "electron-vite build",
     "preview": "electron-vite preview",
     "package": "electron-vite build && electron-builder build --publish never",
-    "package-all": "electron-vite build && electron-builder build -mwl",
-    "package-linux": "electron-vite build && electron-builder build --linux",
-    "package-win": "electron-vite build && electron-builder build --win --x64",
+    "package:all": "electron-vite build && electron-builder build -mwl",
+    "package:mac": "electron-vite build && electron-builder build --mac",
+    "package:linux": "electron-vite build && electron-builder build --linux",
+    "package:win": "electron-vite build && electron-builder build --win --x64",
     "type-check": "tsc --noEmit",
     "lint": "cross-env NODE_ENV=development eslint --cache --format=pretty .",
     "lint-fix": "yarn --silent lint --fix; exit 0",
     "lint-styles": "stylelint --ignore-path .eslintignore '**/*.{css,scss}'",
     "lint-styles-fix": "yarn --silent lint-styles --fix; exit 0",
-    "postlint-fix": "prettier --ignore-path .eslintignore --single-quote --write '**/*.{*{js,jsx,json},babelrc,eslintrc,prettierrc,stylelintrc}'",
+    "postlint-fix": "prettier --ignore-path .eslintignore --single-quote --write '**/*.{*{js,jsx,json},eslintrc,prettierrc,stylelintrc}'",
     "postlint-styles-fix": "prettier --ignore-path .eslintignore --single-quote --write '**/*.{css,scss}'",
     "test": "cross-env NODE_ENV=test jest",
     "test-all": "yarn lint && yarn build && yarn test",
     "test-watch": "yarn test --watch"
   },
-  "lint-staged": {
-    "*.{js,jsx}": [
-      "cross-env NODE_ENV=development eslint --cache --format=pretty",
-      "prettier --ignore-path .eslintignore --single-quote --write",
-      "git add"
-    ],
-    "{*.json,.{babelrc,eslintrc,prettierrc,stylelintrc}}": [
-      "prettier --ignore-path .eslintignore --parser json --write",
-      "git add"
-    ],
-    "*.{css,scss}": [
-      "stylelint --ignore-path .eslintignore --fix",
-      "prettier --ignore-path .eslintignore --single-quote --write",
-      "git add"
-    ],
-    "*.{yml,md}": [
-      "prettier --ignore-path .eslintignore --single-quote --write",
-      "git add"
-    ]
-  },
   "main": "./out/main/index.js",
-  "build": {
-    "productName": "Vif",
-    "appId": "io.conouch.gifasa",
-    "files": [
-      "out/**/*",
-      "package.json"
-    ],
-    "dmg": {
-      "contents": [
-        {
-          "x": 130,
-          "y": 220
-        },
-        {
-          "x": 410,
-          "y": 220,
-          "type": "link",
-          "path": "/Applications"
-        }
-      ]
-    },
-    "win": {
-      "target": [
-        "nsis",
-        "msi"
-      ]
-    },
-    "linux": {
-      "target": [
-        "deb",
-        "rpm",
-        "snap",
-        "AppImage"
-      ],
-      "category": "Development"
-    },
-    "directories": {
-      "buildResources": "resources",
-      "output": "release"
-    },
-    "publish": {
-      "provider": "github",
-      "owner": "luban-ws",
-      "repo": "gifasa",
-      "private": false
-    }
-  },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/luban-ws/gifasa.git"
@@ -115,41 +49,6 @@
     "electron-app"
   ],
   "homepage": "https://github.com/luban-ws/gifasa#readme",
-  "jest": {
-    "preset": "ts-jest",
-    "testEnvironment": "jsdom",
-    "testURL": "http://localhost/",
-    "moduleNameMapper": {
-      "\\.(jpg|jpeg|png|gif|eot|otf|webp|svg|ttf|woff|woff2|mp4|webm|wav|mp3|m4a|aac|oga)$": "<rootDir>/internals/mocks/fileMock.js",
-      "\\.(css|less|sass|scss)$": "identity-obj-proxy"
-    },
-    "moduleFileExtensions": [
-      "ts",
-      "tsx",
-      "js",
-      "jsx",
-      "json"
-    ],
-    "transform": {
-      "^.+\\.(ts|tsx)$": [
-        "ts-jest",
-        {
-          "tsconfig": {
-            "jsx": "react-jsx",
-            "esModuleInterop": true,
-            "allowSyntheticDefaultImports": true
-          }
-        }
-      ]
-    },
-    "testMatch": [
-      "**/__tests__/**/*.(ts|tsx)",
-      "**/*.(test|spec).(ts|tsx)"
-    ],
-    "setupFiles": [
-      "./internals/scripts/CheckBuiltsExist.js"
-    ]
-  },
   "devDependencies": {
     "@types/jest": "^29.5.0",
     "@types/node": "^25.0.3",
